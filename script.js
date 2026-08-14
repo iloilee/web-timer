@@ -19,6 +19,7 @@ const timerFooter = document.getElementById('timerFooter');
 const stopwatchFooter = document.getElementById('stopwatchFooter');
 
 // Header Controls
+const themeBtn = document.getElementById('themeBtn');
 const volumeBtn = document.getElementById('volumeBtn');
 const volumeIcon = document.getElementById('volumeIcon');
 const fullscreenBtn = document.getElementById('fullscreenBtn');
@@ -163,12 +164,21 @@ function formatStopwatch(ms) {
 }
 
 function parseTime(timeStr) {
-    const parts = timeStr.split(':');
-    if (parts.length === 2) {
+    let digits = timeStr.replace(/\D/g, '');
+    if (!digits) return 0;
+    
+    if (timeStr.includes(':')) {
+        const parts = timeStr.split(':');
         return parseInt(parts[0] || 0) * 60 + parseInt(parts[1] || 0);
     }
-    const val = parseInt(timeStr);
-    return isNaN(val) ? 0 : val;
+    
+    if (digits.length <= 2) {
+        return parseInt(digits) * 60;
+    } else {
+        let s = parseInt(digits.slice(-2));
+        let m = parseInt(digits.slice(0, -2));
+        return m * 60 + s;
+    }
 }
 
 // -- TIMER LOGIC --
@@ -182,6 +192,7 @@ timeInput.addEventListener('blur', () => {
 
 timeInput.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') {
+        e.preventDefault();
         timeInput.blur();
         startBtn.click();
     }
@@ -216,12 +227,14 @@ function updateTimer() {
         isTimerRunning = false;
         clearInterval(timerInterval);
         timeLeftDisplay.textContent = "0:00";
+        document.title = "Hết giờ! - Web Timer";
         setProgress(0);
         playAlarm();
         return;
     }
     
     timeLeftDisplay.textContent = formatTime(timeRemaining);
+    document.title = `(${formatTime(timeRemaining)}) Web Timer`;
     const percent = (timeRemaining / totalTimeInSeconds) * 100;
     setProgress(percent);
 }
@@ -243,6 +256,7 @@ startBtn.addEventListener('click', () => {
     pauseIcon.textContent = 'pause';
     
     timeLeftDisplay.textContent = formatTime(timeRemaining);
+    document.title = `(${formatTime(timeRemaining)}) Web Timer`;
     setProgress(100);
     
     clearInterval(timerInterval);
@@ -276,6 +290,7 @@ resetBtn.addEventListener('click', () => {
     startBtn.style.display = 'flex';
     
     timeInput.value = formatTime(totalTimeInSeconds);
+    document.title = "Web Timer";
 });
 
 // -- STOPWATCH LOGIC --
@@ -324,3 +339,60 @@ swResetBtn.addEventListener('click', () => {
 // Init
 timeInput.value = formatTime(totalTimeInSeconds);
 stopwatchDisplay.textContent = "0.00";
+
+// -- THEME LOGIC --
+const themes = [
+    { name: 'blue', color: '#8ab4f8' },
+    { name: 'red', color: '#f28b82' },
+    { name: 'orange', color: '#fbbc04' },
+    { name: 'green', color: '#81c995' },
+    { name: 'purple', color: '#c58af9' }
+];
+let currentThemeIndex = parseInt(localStorage.getItem('savedTheme')) || 0;
+
+function applyTheme(index) {
+    const theme = themes[index];
+    document.documentElement.style.setProperty('--primary-color', theme.color);
+    localStorage.setItem('savedTheme', index);
+}
+applyTheme(currentThemeIndex);
+
+themeBtn.addEventListener('click', () => {
+    currentThemeIndex = (currentThemeIndex + 1) % themes.length;
+    applyTheme(currentThemeIndex);
+});
+
+// -- KEYBOARD SHORTCUTS --
+document.addEventListener('keydown', (e) => {
+    if (document.activeElement.tagName === 'INPUT') return;
+    
+    const key = e.key.toLowerCase();
+    
+    if (key === ' ' || e.code === 'Space') {
+        e.preventDefault();
+        if (setupMode.style.display !== 'none') {
+            startBtn.click();
+        } else if (isTimerRunning) {
+            pauseBtn.click();
+        } else if (timeRemaining > 0) {
+            pauseBtn.click();
+        }
+    } else if (key === 'r') {
+        if (setupMode.style.display === 'none') resetBtn.click();
+    } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (setupMode.style.display !== 'none') {
+            totalTimeInSeconds += 60;
+            localStorage.setItem('savedTimer', totalTimeInSeconds);
+            timeInput.value = formatTime(totalTimeInSeconds);
+        }
+    } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (setupMode.style.display !== 'none') {
+            totalTimeInSeconds -= 60;
+            if (totalTimeInSeconds < 0) totalTimeInSeconds = 0;
+            localStorage.setItem('savedTimer', totalTimeInSeconds);
+            timeInput.value = formatTime(totalTimeInSeconds);
+        }
+    }
+});
