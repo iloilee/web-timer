@@ -20,6 +20,7 @@ const stopwatchFooter = document.getElementById('stopwatchFooter');
 
 // Header Controls
 const themeBtn = document.getElementById('themeBtn');
+const colorMenu = document.getElementById('colorMenu');
 const volumeBtn = document.getElementById('volumeBtn');
 const volumeIcon = document.getElementById('volumeIcon');
 const fullscreenBtn = document.getElementById('fullscreenBtn');
@@ -346,7 +347,10 @@ const themes = [
     { name: 'red', color: '#f28b82' },
     { name: 'orange', color: '#fbbc04' },
     { name: 'green', color: '#81c995' },
-    { name: 'purple', color: '#c58af9' }
+    { name: 'purple', color: '#c58af9' },
+    { name: 'yellow', color: '#fde293' },
+    { name: 'cyan', color: '#78d9ec' },
+    { name: 'pink', color: '#f48fb1' }
 ];
 let currentThemeIndex = parseInt(localStorage.getItem('savedTheme')) || 0;
 
@@ -354,12 +358,40 @@ function applyTheme(index) {
     const theme = themes[index];
     document.documentElement.style.setProperty('--primary-color', theme.color);
     localStorage.setItem('savedTheme', index);
+    
+    // Cập nhật trạng thái active trong menu
+    document.querySelectorAll('.color-swatch').forEach((swatch, i) => {
+        if (i === index) swatch.classList.add('active');
+        else swatch.classList.remove('active');
+    });
 }
+
+// Khởi tạo menu màu
+themes.forEach((theme, index) => {
+    const swatch = document.createElement('div');
+    swatch.classList.add('color-swatch');
+    swatch.style.backgroundColor = theme.color;
+    swatch.title = theme.name;
+    swatch.addEventListener('click', () => {
+        currentThemeIndex = index;
+        applyTheme(index);
+        colorMenu.style.display = 'none'; // Đóng menu sau khi chọn
+    });
+    colorMenu.appendChild(swatch);
+});
+
 applyTheme(currentThemeIndex);
 
-themeBtn.addEventListener('click', () => {
-    currentThemeIndex = (currentThemeIndex + 1) % themes.length;
-    applyTheme(currentThemeIndex);
+themeBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    colorMenu.style.display = colorMenu.style.display === 'none' ? 'grid' : 'none';
+});
+
+// Đóng menu khi bấm ra ngoài
+document.addEventListener('click', (e) => {
+    if (!themeBtn.contains(e.target) && !colorMenu.contains(e.target)) {
+        colorMenu.style.display = 'none';
+    }
 });
 
 // -- KEYBOARD SHORTCUTS --
@@ -382,14 +414,14 @@ document.addEventListener('keydown', (e) => {
     } else if (e.key === 'ArrowUp') {
         e.preventDefault();
         if (setupMode.style.display !== 'none') {
-            totalTimeInSeconds += 60;
+            totalTimeInSeconds += 1;
             localStorage.setItem('savedTimer', totalTimeInSeconds);
             timeInput.value = formatTime(totalTimeInSeconds);
         }
     } else if (e.key === 'ArrowDown') {
         e.preventDefault();
         if (setupMode.style.display !== 'none') {
-            totalTimeInSeconds -= 60;
+            totalTimeInSeconds -= 1;
             if (totalTimeInSeconds < 0) totalTimeInSeconds = 0;
             localStorage.setItem('savedTimer', totalTimeInSeconds);
             timeInput.value = formatTime(totalTimeInSeconds);
