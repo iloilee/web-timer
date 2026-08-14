@@ -1,0 +1,248 @@
+:root {
+    --bg-color: #202124;
+    --text-color: #e8eaed;
+    --primary-color: #8ab4f8;
+    --primary-text: #202124;
+    --secondary-bg: #3c4043;
+    --ring-bg: #3c4043;
+    --font-family: 'Google Sans', 'Roboto', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-family);
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 24px;
+}
+
+.tabs {
+    display: flex;
+    gap: 8px;
+}
+
+.tab {
+    background: transparent;
+    color: #9aa0a6;
+    border: none;
+    border-radius: 16px;
+    padding: 8px 16px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.2s;
+}
+
+.tab:hover {
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.tab.active {
+    background: rgba(138, 180, 248, 0.12);
+    color: var(--primary-color);
+}
+
+.icon-small {
+    font-size: 18px !important;
+}
+
+.controls-right {
+    display: flex;
+    gap: 16px;
+}
+
+.icon-btn {
+    background: transparent;
+    border: none;
+    color: #9aa0a6;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    padding: 8px;
+}
+
+.icon-btn:hover {
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.setup-mode {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.time-display-wrapper {
+    margin-bottom: 24px;
+}
+
+.time-input {
+    background: transparent;
+    border: none;
+    color: var(--text-color);
+    font-size: min(16vw, 14vh);
+    font-weight: 400;
+    text-align: center;
+    width: 100%;
+    outline: none;
+}
+
+.quick-add {
+    display: flex;
+    gap: 12px;
+}
+
+.add-btn {
+    background: var(--secondary-bg);
+    color: var(--text-color);
+    border: none;
+    border-radius: 16px;
+    padding: 6px 16px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.add-btn:hover {
+    background: #4a4d51;
+}
+
+.running-mode {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+}
+
+.stopwatch-mode {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+}
+
+.progress-wrapper {
+    position: relative;
+    width: min(90vw, 75vh);
+    height: min(90vw, 75vh);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.progress-ring {
+    position: absolute;
+    top: 0;
+    left: 0;
+    overflow: visible;
+}
+
+.progress-ring__background {
+    fill: transparent;
+    stroke: var(--ring-bg);
+}
+
+.progress-ring__circle {
+    fill: transparent;
+    stroke: var(--primary-color);
+    stroke-linecap: round;
+}
+
+.progress-ring__dot {
+    /* Loại bỏ CSS transform-origin để SVG tự handle bằng thuộc tính transform */
+}
+
+.time-left {
+    font-size: min(16vw, 14vh);
+    font-weight: 400;
+    color: var(--text-color);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    width: 100%;
+}
+
+.stopwatch-display {
+    font-size: min(13vw, 14vh);
+}
+
+.footer {
+    padding: 40px;
+    display: flex;
+    justify-content: center;
+}
+
+.footer-group {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.action-btn {
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 24px;
+    height: 48px;
+    transition: background 0.2s;
+}
+
+.primary-btn {
+    background: var(--primary-color);
+    color: var(--primary-text);
+    width: 320px;
+}
+
+.primary-btn:hover {
+    background: #a1c2fa;
+}
+
+.running-controls {
+    display: flex;
+    gap: 16px;
+    width: 320px;
+}
+
+.secondary-btn {
+    background: var(--secondary-bg);
+    color: var(--text-color);
+    flex: 1;
+}
+
+.secondary-btn:hover {
+    background: #4a4d51;
+}
+
+.action-btn .material-symbols-outlined {
+    font-size: 28px;
+}
