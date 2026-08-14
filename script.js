@@ -191,6 +191,7 @@ addBtns.forEach(btn => {
     btn.addEventListener('click', () => {
         const addSeconds = parseInt(btn.getAttribute('data-add'));
         totalTimeInSeconds += addSeconds;
+        if (totalTimeInSeconds < 0) totalTimeInSeconds = 0;
         localStorage.setItem('savedTimer', totalTimeInSeconds);
         timeInput.value = formatTime(totalTimeInSeconds);
     });

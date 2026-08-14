@@ -116,7 +116,14 @@ body {
 
 .quick-add {
     display: flex;
+    flex-direction: column;
     gap: 12px;
+}
+
+.quick-add-row {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
 }
 
 .add-btn {
